@@ -25,7 +25,9 @@ def compilar_nuitka():
         "--windows-icon-from-ico=src/ui/static/images/icone.ico", 
         
         # Arquivos estáticos
+        "--include-data-dir=core/src/ui/static=static",
         "--include-data-dir=src/ui/static=static",
+        "--include-data-dir=core/src/ui/templates=templates",
         "--include-data-dir=src/ui/templates=templates",
         
         # Otimizações para Tempo de Build

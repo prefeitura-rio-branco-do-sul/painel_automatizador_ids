@@ -2,6 +2,17 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.9.2] - 2026-11-30
+
+### Modificado
+- Desacoplamento da arquitetura central para o submódulo `painel_automatizador_core` (`https://github.com/prefeitura-rio-branco-do-sul/painel_automatizador_core`).
+- Compartilhamento de drivers de vídeo virtual (`VirtualDisplayManager` / VDD), repositório DPAPI (`CredentialsRepository`), logger e templates administrativos.
+- Atualização das URLs da extensão corporativa para o repositório renomeado `extensao_painel_ids`.
+- Atualização do repositório padrão de auto-atualização para `prefeitura-rio-branco-do-sul/painel_automatizador_ids`.
+- Inclusão e compilação do submódulo `core` no Nuitka e Inno Setup 6.
+
+---
+
 ## [1.9.1] - 2026-11-26
 
 ### Corrigido

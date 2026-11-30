@@ -1,8 +1,8 @@
 import threading
 from src.core.config import Config
-from src.drivers.virtual_display import VirtualDisplayManager
+from core.src.drivers.virtual_display import VirtualDisplayManager
 from src.services.scraper import ScraperService
-from src.core.logger import log
+from core.src.core.logger import log
 
 class AutomationService:
     @staticmethod

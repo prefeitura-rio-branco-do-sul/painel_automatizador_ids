@@ -197,6 +197,8 @@ def git_commit_and_tag(short_ver: str, new_semver: str, message: str, dry_run: b
         return True
 
     files_to_add = [
+        ".gitmodules",
+        "core",
         "package.json",
         "src/core/config.py",
         "installer/setup.iss",
@@ -229,7 +231,7 @@ def publish_github_release(tag_name: str, installer_path: str, message: str, not
         log_warning("GitHub CLI (gh) não encontrado no PATH. Pulando publicação remota da release.")
         return
 
-    target_repo = "prefeitura-rio-branco-do-sul/painel_automatizador"
+    target_repo = "prefeitura-rio-branco-do-sul/painel_automatizador_ids"
     log_info(f"Publicando Release '{tag_name}' em '{target_repo}' com anexo do instalador...")
     if dry_run:
         log_info(f"[DRY-RUN] Executaria: gh release create {tag_name} {installer_path} --repo {target_repo} --title 'Versão {tag_name} - {message}'")

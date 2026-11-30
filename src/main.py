@@ -22,7 +22,7 @@ if getattr(sys, 'frozen', False) or '__compiled__' in globals():
 
 def main():
     # 1. Rota de Administração da TI
-    from src.core.logger import log
+    from core.src.core.logger import log
 
     if "--config" in sys.argv:
         log.info("=== INICIANDO MODO DE CONFIGURAÇÃO ADMINISTRATIVA ===")
@@ -40,7 +40,7 @@ def main():
             except Exception:
                 pass
 
-        from src.ui.config_view import AdminWindowManager
+        from core.src.ui.config_view import AdminWindowManager
         AdminWindowManager.open()
         sys.exit(0)
 
@@ -53,13 +53,13 @@ def main():
 
             # Verificação prévia de auto-update antes de iniciar o painel
             try:
-                from src.services.updater import UpdaterService
+                from core.src.services.updater import UpdaterService
                 if UpdaterService.run_auto_update_flow(restart_args=["--auto"]):
                     sys.exit(0)
             except Exception as update_err:
                 log.warning(f"Não foi possível verificar auto-update: {update_err}")
 
-            from src.core.credentials_repo import CredentialsRepository, SecureCredentials
+            from core.src.core.credentials_repo import CredentialsRepository, SecureCredentials
             loaded_data = CredentialsRepository.load()
             
             if loaded_data.get("usuario") and loaded_data.get("senha") and loaded_data.get("unidade"):
@@ -67,7 +67,7 @@ def main():
                 
                 secure_credentials = SecureCredentials(loaded_data)
                 
-                from src.drivers.virtual_display import VirtualDisplayManager
+                from core.src.drivers.virtual_display import VirtualDisplayManager
                 VirtualDisplayManager.ensure_virtual_display()
 
                 from src.services.automation import AutomationService
@@ -83,7 +83,7 @@ def main():
 
         try:
             import threading
-            from src.services.updater import UpdaterService
+            from core.src.services.updater import UpdaterService
             threading.Thread(target=UpdaterService.check_for_updates, daemon=True).start()
         except Exception:
             pass
@@ -95,7 +95,7 @@ def main():
             log.warning("Execução abortada pelo operador na tela de login.")
             sys.exit(0)
             
-        from src.drivers.virtual_display import VirtualDisplayManager
+        from core.src.drivers.virtual_display import VirtualDisplayManager
         VirtualDisplayManager.ensure_virtual_display()
 
         from src.services.automation import AutomationService

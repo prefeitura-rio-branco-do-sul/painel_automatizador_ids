@@ -6,21 +6,22 @@ import ctypes
 from ctypes import wintypes
 import winreg
 from dotenv import load_dotenv
-from src.core.logger import log
+from core.src.core.logger import log
+from core.src.core.base_config import BaseConfig
 
 # Carrega as variáveis do .env se o arquivo existir na raiz
 load_dotenv()
 
-class Config:
+class Config(BaseConfig):
     TITULO_APP = "Painel de Chamamento - Inicializador Autônomo"
-    APP_VERSION = "1.9.1"
+    APP_VERSION = "1.9.2"
     REGISTRY_PATH = r"SOFTWARE\PMRBS\InicializadorPainelIDS"
     APP_DATA_FOLDER_NAME = "PMRBS Inicializador do Painel IDS"
 
     DEFAULT_PANEL_URL = "https://riobrancodosul-saude.ids.inf.br/riobrancodosul/painel/idspaiele.dll"
     DEFAULT_EXTENSION_ID = "gclbcjhjbpibjakacaakcgdomkkefmaj"
-    DEFAULT_EXTENSION_URL = "https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids_estilo/main/updates.xml"
-    DEFAULT_GITHUB_REPO = "prefeitura-rio-branco-do-sul/painel_automatizador"
+    DEFAULT_EXTENSION_URL = "https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids/main/updates.xml"
+    DEFAULT_GITHUB_REPO = "prefeitura-rio-branco-do-sul/painel_automatizador_ids"
 
     CHROME_FORCELIST_PATH = r"SOFTWARE\Policies\Google\Chrome\ExtensionInstallForcelist"
     EDGE_FORCELIST_PATH = r"SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist"
@@ -222,33 +223,37 @@ class Config:
     def get_template_path(filename: str) -> str:
         """
         Obtém o caminho absoluto para um arquivo de template.
-
-        Args:
-            filename (str): Nome do arquivo de template.
-
-        Returns:
-            str: Caminho absoluto para o arquivo de template.
+        Busca primeiro na UI local e, se não encontrar, busca no core compartilhado.
         """
         base_path = Config._ui_base_path()
         if Config.is_compiled():
             return os.path.join(base_path, "templates", filename)
-        return os.path.join(base_path, "ui", "templates", filename)
+        
+        local_path = os.path.join(base_path, "ui", "templates", filename)
+        if os.path.exists(local_path):
+            return local_path
+        core_path = os.path.abspath(os.path.join(base_path, "..", "core", "src", "ui", "templates", filename))
+        if os.path.exists(core_path):
+            return core_path
+        return local_path
 
     @staticmethod
     def get_static_path(filename: str) -> str:
         """
         Obtém o caminho absoluto para o arquivo estático.
-
-        Args:
-            filename (str): Nome do arquivo estático.
-
-        Returns:
-            str: Caminho absoluto para o arquivo estático.
+        Busca primeiro na UI local e, se não encontrar, busca no core compartilhado.
         """
         base_path = Config._ui_base_path()
         if Config.is_compiled():
             return os.path.join(base_path, "static", filename)
-        return os.path.join(base_path, "ui", "static", filename)
+        
+        local_path = os.path.join(base_path, "ui", "static", filename)
+        if os.path.exists(local_path):
+            return local_path
+        core_path = os.path.abspath(os.path.join(base_path, "..", "core", "src", "ui", "static", filename))
+        if os.path.exists(core_path):
+            return core_path
+        return local_path
     
     @staticmethod
     def get_browser_profile_path() -> str:

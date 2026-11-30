@@ -4,11 +4,11 @@ import ctypes
 from pathlib import Path
 import webview
 from src.core.config import Config
-from src.core.credentials_repo import CredentialsRepository, SecureCredentials
-from src.ui.base_api import BaseWebviewAPI
-from src.utils.template_engine import TemplateEngine
+from core.src.core.credentials_repo import CredentialsRepository, SecureCredentials
+from core.src.ui.base_api import BaseWebviewAPI
+from core.src.utils.template_engine import TemplateEngine
 from src.services.scraper import ScraperService
-from src.core.logger import log
+from core.src.core.logger import log
 
 class LoginInterfaceAPI(BaseWebviewAPI):
     def __init__(self):

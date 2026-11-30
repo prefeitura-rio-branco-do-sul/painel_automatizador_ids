@@ -1,6 +1,6 @@
 {
-  "name": "painel-automatizador",
-  "version": "1.9.1",
+  "name": "painel_automatizador_ids",
+  "version": "1.9.2",
   "description": "Inicializador autônomo em Python para automação, autenticação, exibição em monitor virtual e transmissão via Google Cast (CDP) do painel eletrônico IDS Saúde.",
   "main": "src/main.py",
   "scripts": {
@@ -14,7 +14,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/prefeitura-rio-branco-do-sul/painel_automatizador.git"
+    "url": "https://github.com/prefeitura-rio-branco-do-sul/painel_automatizador_ids.git"
   },
   "keywords": [
     "python",

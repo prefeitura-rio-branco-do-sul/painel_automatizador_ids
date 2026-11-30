@@ -3,155 +3,24 @@ import re
 import socket
 import time
 import urllib.parse
-from src.core.logger import log
+from core.src.core.logger import log
 from src.core.config import Config
+from core.src.services.cast_service import CastService
 
 class ScraperService:
-    _cached_cast_devices: list[str] | None = None
-
-    @staticmethod
-    def _ensure_event_loop():
-        import asyncio
-        try:
-            asyncio.get_running_loop()
-        except RuntimeError:
-            asyncio.set_event_loop(asyncio.new_event_loop())
-
-    @staticmethod
-    def _get_local_ipv4_addresses() -> list[str]:
-        """
-        Retorna todos os endereços IPv4 ativos das interfaces de rede da máquina.
-        """
-        ips = []
-        try:
-            ips = [ip for ip in socket.gethostbyname_ex(socket.gethostname())[2] if not ip.startswith("127.")]
-        except Exception:
-            pass
-        if not ips:
-            ips = ["0.0.0.0"]
-        return ips
-
     @staticmethod
     def relay_mdns_for_chrome(duration_sec: float = 2.5):
         """
-        Envia consultas mDNS (_googlecast._tcp.local) em todas as interfaces físicas e retransmite
-        as respostas unicast para o grupo multicast 224.0.0.251:5353, acelerando a detecção pelo Chrome
-        em máquinas com múltiplos adaptadores de rede (ex: Hyper-V / WSL).
+        Delega para o serviço compartilhado CastService.
         """
-        mcast_grp = "224.0.0.251"
-        mcast_port = 5353
-        query_qu = b"\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x0b_googlecast\x04_tcp\x05local\x00\x00\x0c\x80\x01"
-        query_qm = b"\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x0b_googlecast\x04_tcp\x05local\x00\x00\x0c\x00\x01"
-
-        ips = ScraperService._get_local_ipv4_addresses()
-        end_time = time.time() + duration_sec
-
-        while time.time() < end_time:
-            for ip in ips:
-                try:
-                    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
-                    s.bind((ip, 0))
-                    if ip != "0.0.0.0":
-                        s.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(ip))
-                    s.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_LOOP, 1)
-                    s.settimeout(0.12)
-                    s.sendto(query_qu, (mcast_grp, mcast_port))
-                    s.sendto(query_qm, (mcast_grp, mcast_port))
-                    while True:
-                        try:
-                            data, _ = s.recvfrom(4096)
-                            s.sendto(data, (mcast_grp, mcast_port))
-                        except socket.timeout:
-                            break
-                    s.close()
-                except Exception:
-                    pass
-            time.sleep(0.15)
+        return CastService.relay_mdns_for_chrome(duration_sec=duration_sec)
 
     @staticmethod
     def fetch_cast_devices(force_scan: bool = False, timeout: float = 0.6) -> list[str]:
         """
-        Descobre instantaneamente TVs / dispositivos Google Cast na rede local via pacotes UDP mDNS
-        (_googlecast._tcp.local) em todas as interfaces de rede, sem precisar inicializar o navegador.
-
-        Args:
-            force_scan (bool): Se True, ignora o cache em memória e faz nova consulta mDNS.
-            timeout (float): Tempo máximo de escuta em segundos (padrão: 0.6s).
-
-        Returns:
-            list[str]: Lista de nomes amigáveis (fn) das TVs encontradas.
+        Delega para o serviço compartilhado CastService.
         """
-        if not force_scan and ScraperService._cached_cast_devices is not None:
-            return ScraperService._cached_cast_devices
-
-        t0 = time.time()
-        mcast_grp = "224.0.0.251"
-        mcast_port = 5353
-        query_qu = b"\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x0b_googlecast\x04_tcp\x05local\x00\x00\x0c\x80\x01"
-        query_qm = b"\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x0b_googlecast\x04_tcp\x05local\x00\x00\x0c\x00\x01"
-
-        ips = ScraperService._get_local_ipv4_addresses()
-        socks: list[socket.socket] = []
-
-        for ip in ips:
-            try:
-                s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
-                s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-                s.bind((ip, 0))
-                if ip != "0.0.0.0":
-                    s.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(ip))
-                s.setblocking(False)
-                s.sendto(query_qu, (mcast_grp, mcast_port))
-                s.sendto(query_qm, (mcast_grp, mcast_port))
-                socks.append(s)
-            except Exception:
-                pass
-
-        def _extract_friendly_names(packet: bytes, target_list: list[str]):
-            pos = 0
-            while True:
-                idx = packet.find(b"fn=", pos)
-                if idx <= 0:
-                    break
-                length = packet[idx - 1]
-                if 3 < length < 128 and idx + length <= len(packet):
-                    fn = packet[idx + 3 : idx + length].decode("utf-8", errors="ignore").strip()
-                    if fn and fn not in target_list:
-                        target_list.append(fn)
-                pos = idx + 3
-
-        devices: list[str] = []
-        end_time = time.time() + timeout
-
-        while time.time() < end_time:
-            for s in socks:
-                while True:
-                    try:
-                        data, _ = s.recvfrom(4096)
-                        _extract_friendly_names(data, devices)
-                    except (BlockingIOError, socket.error):
-                        break
-            if devices:
-                time.sleep(0.08)
-                for s in socks:
-                    while True:
-                        try:
-                            data, _ = s.recvfrom(4096)
-                            _extract_friendly_names(data, devices)
-                        except (BlockingIOError, socket.error):
-                            break
-                break
-            time.sleep(0.015)
-
-        for s in socks:
-            try:
-                s.close()
-            except Exception:
-                pass
-
-        ScraperService._cached_cast_devices = list(devices)
-        log.info(f"Varredura rápida mDNS concluída em {time.time() - t0:.2f}s: {devices}")
-        return devices
+        return CastService.fetch_cast_devices(force_scan=force_scan, timeout=timeout)
 
     @staticmethod
     def _fetch_units_fast_http(url: str) -> list[str]:

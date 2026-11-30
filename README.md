@@ -30,27 +30,28 @@ Aplicação desktop desenvolvida pelo **Departamento de Tecnologia da Informaç�
 ## Estrutura do Repositório
 
 ```text
-painel_automatizador/
+painel_automatizador_ids/
 ├── .github/
 │   └── workflows/             # Workflows e pipelines de automação no GitHub Actions
-├── bin/
-│   └── vdd/                   # Binários e drivers do monitor virtual (DevCon, MttVDD, mttvdd.cat)
+├── .gitmodules                # Registro do submódulo Git (painel_automatizador_core)
+├── core/                      # Submódulo Git: painel_automatizador_core
+│   ├── bin/vdd/               # Binários e drivers do monitor virtual (DevCon, MttVDD, mttvdd.cat)
+│   ├── installer/             # Script base do instalador Inno Setup (setup_base.iss)
+│   └── src/                   # Módulos compartilhados (BaseConfig, Logger, DPAPI, VDD, Updater, UI base)
 ├── credentials/               # Armazenamento local de credenciais em ambiente dev (credentials.json)
-├── installer/                 # Scripts de compilação e instalador Inno Setup
+├── installer/                 # Scripts de compilação e instalador específico do IDS
 │   ├── build.ps1              # Script de automação unificada (Nuitka + Inno Setup)
 │   ├── build.py               # Script orquestrador de build Nuitka standalone
-│   ├── setup.iss              # Definições de release e variáveis da versão atual
-│   └── setup_base.iss         # Script base do instalador Inno Setup e assistente
+│   └── setup.iss              # Definições de release e variáveis específicas do IDS
 ├── logs/                      # Histórico de logs rotativos da aplicação
 ├── releases/                  # Instaladores executáveis finais gerados por versão (.exe)
 ├── scripts/                   # Scripts de automação do projeto
 │   └── release.py             # Orquestrador automatizado de releases e publicação
-├── src/                       # Código-fonte da aplicação
-│   ├── core/                  # Módulos centrais (Config, Logger, CredentialsRepository DPAPI)
-│   ├── drivers/               # Gerenciador de hardware/display virtual (VirtualDisplayManager)
-│   ├── services/              # Serviços de automação Playwright/Cast, auto-updater e busca mDNS/HTTP
-│   ├── ui/                    # Interfaces gráficas Edge WebView2 (HTML, CSS responsivo, JS)
-│   └── main.py                # Ponto de entrada e roteamento de argumentos da aplicação
+├── src/                       # Código-fonte específico do IDS Saúde
+│   ├── core/                  # Configurações locais que estendem BaseConfig
+│   ├── services/              # Serviços de scraping e automação específicos do IDS Saúde
+│   ├── ui/                    # Telas de login específicas do IDS Saúde
+│   └── main.py                # Ponto de entrada e orquestração do painel IDS
 ├── .env                       # Configuração de ambiente local para desenvolvimento
 ├── .env.example               # Modelo de variáveis de ambiente do projeto
 ├── .gitattributes             # Normalização de finais de linha e arquivos binários
@@ -125,7 +126,7 @@ python installer/build.py
 iscc.exe installer/setup.iss
 ```
 
-O instalador final (`Instalador_InicializadorPainelIDS_v1.9.exe`) será gerado na pasta `releases/v1.9/`.
+O instalador final (`Instalador_InicializadorPainelIDS_v1.9.2.exe`) será gerado na pasta `releases/v1.9.2/`.
 
 ---
 
