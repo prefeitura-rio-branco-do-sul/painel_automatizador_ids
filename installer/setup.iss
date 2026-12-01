@@ -8,5 +8,6 @@
 #define UrlPainelPadrao "https://riobrancodosul-saude.ids.inf.br/riobrancodosul/painel/idspaiele.dll"
 #define UrlExtensaoPadrao "https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids/main/updates.xml"
 #define IdExtensaoPadrao "gclbcjhjbpibjakacaakcgdomkkefmaj"
+#define ExtensionForcelistSlot "1"
 
 #include "..\core\installer\setup_base.iss"

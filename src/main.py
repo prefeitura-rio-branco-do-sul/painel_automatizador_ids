@@ -22,11 +22,12 @@ if getattr(sys, 'frozen', False) or '__compiled__' in globals():
 
 def main():
     # 1. Rota de Administração da TI
-    from core.src.core.logger import log
+    from src.core.config import Config
+    from core.src.core.logger import log, configure_logger_app
+    configure_logger_app(Config.APP_DATA_FOLDER_NAME)
 
     if "--config" in sys.argv:
         log.info("=== INICIANDO MODO DE CONFIGURAÇÃO ADMINISTRATIVA ===")
-        from src.core.config import Config
         admin_data_dir = Config.get_webview_data_dir(admin=True)
         os.environ["WEBVIEW2_USER_DATA_FOLDER"] = admin_data_dir
 

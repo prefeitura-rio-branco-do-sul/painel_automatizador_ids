@@ -95,8 +95,6 @@ class ScraperService:
             log.warning(f"Busca rápida HTTP falhou ({fast_err}), recorrendo ao fallback via Playwright...")
 
         # 2. Fallback via Playwright Headless caso a estrutura da página mude
-        ScraperService._ensure_event_loop()
-            
         unidades = []
         try:
             from playwright.sync_api import sync_playwright
