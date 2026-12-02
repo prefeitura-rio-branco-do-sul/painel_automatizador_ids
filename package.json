@@ -1,6 +1,6 @@
 {
   "name": "painel_automatizador_ids",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "description": "Inicializador autônomo em Python para automação, autenticação, exibição em monitor virtual e transmissão via Google Cast (CDP) do painel eletrônico IDS Saúde.",
   "main": "src/main.py",
   "scripts": {

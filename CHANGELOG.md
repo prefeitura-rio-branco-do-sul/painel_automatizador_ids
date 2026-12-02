@@ -2,6 +2,20 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.9.3] - 2026-12-02
+
+### Modificado
+- Atualizado submódulo `painel_automatizador_core` para a versão `1.2.0` (arquitetura CSS em 2 camadas `base.css` + `theme.css`, `BaseConfig`, `BrowserSessionRunner` e política multi-slot `ExtensionInstallForcelist`).
+- Migrado o tema visual do IDS Saúde para `src/ui/static/css/theme.css` e removida a cópia duplicada `src/ui/static/css/base.css` (eliminando conflito de inclusão no Nuitka).
+- Eliminadas ~700 linhas de código duplicado em `config.py`, `automation.py` e `view.py` migrando integralmente para os serviços compartilhados do core.
+
+### Corrigido
+- Corrigida definitivamente a exibição intermitente do banner `"Você está usando sinal. linha comando não sup.: --no-sandbox"` no Chrome ativando `chromium_sandbox=True` e ignorando `--no-sandbox` e `--enable-automation` no Playwright.
+- Corrigidos imports internos de logger em `src/ui/view.py` e chamada legada em `src/services/scraper.py`.
+- Redirecionamento automático de `chrome_profile` e `webview2` para disco local NTFS quando executado em modo dev a partir de unidade de rede SMB.
+
+---
+
 ## [1.9.2] - 2026-11-30
 
 ### Modificado

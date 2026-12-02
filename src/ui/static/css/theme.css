@@ -1,0 +1,14 @@
+/* ============================================================= */
+/* Tema Visual Específico - Inicializador do Painel IDS Saúde    */
+/* Sobrescreve os tokens :root do core/src/ui/static/css/base.css */
+/* ============================================================= */
+
+:root {
+    --app-bg-color: #023c44;
+    --app-bg-image: url("https://riobrancodosul-saude.ids.inf.br/riobrancodosul/painel/idspaiele.dll/cache/idspaiele_dll/res/__3587E3128E764997C49FFA58.jpg");
+    --app-title-color: #b12555;
+    --app-primary-color: #02525c;
+    --app-primary-hover: #013b42;
+    --app-input-focus: #02525c;
+    --app-logo-width: 145px;
+}
