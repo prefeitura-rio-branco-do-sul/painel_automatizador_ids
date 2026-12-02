@@ -126,7 +126,7 @@ python installer/build.py
 iscc.exe installer/setup.iss
 ```
 
-O instalador final (`Instalador_InicializadorPainelIDS_v1.9.3.exe`) será gerado na pasta `releases/v1.9.3/`.
+O instalador final (`Instalador_InicializadorPainelIDS_v1.9.4.exe`) será gerado na pasta `releases/v1.9.4/`.
 
 ---
 

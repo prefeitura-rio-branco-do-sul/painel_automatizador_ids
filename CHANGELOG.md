@@ -2,6 +2,15 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.9.4] - 2026-12-02
+
+### Corrigido
+- Corrigida corrupção do arquivo `core/bin/vdd/MttVDD.inf` (UTF-16LE) causada pela regra `*.inf text eol=crlf` no `.gitattributes` do core, que impedia a instalação do driver de monitor virtual (`pnputil` / `devcon`).
+- Atualizado `installer/build.py` para utilizar o staging local ASCII compartilhado (`core/installer/build_base.py`), evitando o erro `LNK1104` do MSVC ao compilar em caminhos com caracteres Unicode ou unidades de rede SMB.
+- Habilitado `SetupLogging=yes` no instalador Inno Setup para gravação automática de logs de instalação em `%TEMP%`.
+
+---
+
 ## [1.9.3] - 2026-12-02
 
 ### Modificado
