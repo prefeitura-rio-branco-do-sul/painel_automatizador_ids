@@ -1,4 +1,4 @@
-#define Versao "1.9.4"
+#define Versao "1.9.5"
 #define NomeApp "Inicializador do Painel IDS"
 #define CaminhoDestinoApp "Inicializador do Painel IDS"
 #define NomeExe "InicializadorPainelIDS"

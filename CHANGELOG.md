@@ -2,6 +2,16 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.9.5] - 2026-12-16
+
+### Corrigido
+- Sincronizado submódulo `painel_automatizador_core` para a versão `1.2.1` com higienização completa da sessão do perfil persistente do Chrome:
+  - **Fim do acúmulo de abas antigas**: limpa os arquivos de sessão persistida (`Default/Sessions/` e `Current/Last Session/Tabs`) antes e após cada execução e força `session.restore_on_startup = 5`, mantendo extensões, cookies e cache intactos.
+  - **Eliminação de abas `about:blank` extras**: fecha automaticamente páginas excedentes criadas na abertura do contexto persistente (`BrowserSessionRunner._close_extra_pages()`).
+  - **Supressão de popups nativos do Chrome**: marca encerramento limpo (`exit_type = "Normal"`, `exited_cleanly = True`) e desativa tradução automática e gerenciador de senhas (`translate.enabled = False`, `password_manager_enabled = False`, além de `--disable-features=Translate,OptimizationHints`, `--disable-session-crashed-bubble`, `--hide-crash-restore-bubble`, `--no-first-run` e `--no-default-browser-check`), evitando os avisos *"Deseja restaurar abas?"*, *"Deseja traduzir a página?"* e *"Salvar senha?"*.
+
+---
+
 ## [1.9.4] - 2026-12-02
 
 ### Corrigido

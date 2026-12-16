@@ -7,7 +7,7 @@ load_dotenv()
 
 class Config(BaseConfig):
     TITULO_APP = "Painel de Chamamento - Inicializador Autônomo"
-    APP_VERSION = "1.9.4"
+    APP_VERSION = "1.9.5"
     REGISTRY_PATH = r"SOFTWARE\PMRBS\InicializadorPainelIDS"
     APP_DATA_FOLDER_NAME = "PMRBS Inicializador do Painel IDS"
 
